@@ -93,7 +93,8 @@ class createaiactivity_action extends action {
             raise_memory_limit(MEMORY_EXTRA);
             \core\session\manager::write_close();
 
-            $client = new ai_course_api();
+            $tenantid = \tool_tenant\tenancy::get_tenant_id($userid);
+            $client = new ai_course_api(null, $tenantid);
             $result = $client->request('POST', '/smartrules/create-mod', $payload);
 
             $newcm = mod_manager::create_from_ai_result($result, $course, $sectionnum, $beforemod);
